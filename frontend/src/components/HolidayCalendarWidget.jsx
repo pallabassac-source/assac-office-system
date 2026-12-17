@@ -24,9 +24,9 @@ import {
 } from 'lucide-react';
 
 // Helper to compute 2nd and 4th Saturday Weekend Offs for any year
-const getWeekendOffSaturdays = (year = 2026) => {
+const getWeekendOffSaturdays = (year = 2026, idStart = 100) => {
   const list = [];
-  let idCounter = 100;
+  let idCounter = idStart;
   for (let m = 0; m < 12; m++) {
     let satCount = 0;
     const daysInMonth = new Date(year, m + 1, 0).getDate();
@@ -144,6 +144,92 @@ const OFFICIAL_GAD_HOLIDAYS_2026 = [
   { id: 79, date: '2026-07-24', name: 'Matri Pitri Vandana (Phase 2)', title: 'Matri Pitri Vandana (Phase 2)', type: 'Special Casual Leave', category: 'Special Casual Leave', day: 'Friday', desc: 'Special Casual Leave for State Govt employees (clubbed with 4th Saturday & Sunday).' }
 ];
 
+// Comprehensive Official Assam Government (GAD) Holiday Notification Roster 2027 (e-file No. 221561/445)
+const OFFICIAL_GAD_HOLIDAYS_2027 = [
+  // GAZETTED HOLIDAYS (37 Items) - Section 1
+  { id: 201, date: '2027-01-15', name: 'Magh Bihu & Tusu Puja', title: 'Magh Bihu & Tusu Puja', type: 'Gazetted', category: 'Gazetted', day: 'Friday', desc: 'Assam harvest festival and Tusu Puja celebrations.' },
+  { id: 202, date: '2027-01-16', name: 'Magh Bihu & Tusu Puja (Day 2)', title: 'Magh Bihu & Tusu Puja (Day 2)', type: 'Gazetted', category: 'Gazetted', day: 'Saturday', desc: 'Second day of Magh Bihu & Tusu Puja celebrations.' },
+  { id: 203, date: '2027-01-23', name: "Netaji's Birthday", title: "Netaji's Birthday", type: 'Gazetted', category: 'Gazetted', day: 'Saturday', desc: 'Birth anniversary of Netaji Subhas Chandra Bose.' },
+  { id: 204, date: '2027-01-26', name: 'Republic Day / Gwthar Bathou San', title: 'Republic Day / Gwthar Bathou San', type: 'Gazetted', category: 'Gazetted', day: 'Tuesday', desc: 'National holiday commemorating the Constitution of India and Gwthar Bathou San observance.' },
+  { id: 205, date: '2027-01-31', name: 'Me-Dam-Me-Phi', title: 'Me-Dam-Me-Phi', type: 'Gazetted', category: 'Gazetted', day: 'Sunday', desc: 'Ahom ancestor worship festival observed in Assam.' },
+  { id: 206, date: '2027-02-17', name: 'Ali Aye Ligang', title: 'Ali Aye Ligang', type: 'Gazetted', category: 'Gazetted', day: 'Wednesday', desc: 'Traditional Mising agricultural festival marking the beginning of the sowing season.' },
+  { id: 207, date: '2027-02-20', name: 'Bir Chilaray Divas', title: 'Bir Chilaray Divas', type: 'Gazetted', category: 'Gazetted', day: 'Saturday', desc: 'Day commemorating the legendary Koch general Bir Chilaray.' },
+  { id: 208, date: '2027-03-10', name: 'Id-Ul-Fitr', title: 'Id-Ul-Fitr', type: 'Gazetted', category: 'Gazetted', day: 'Wednesday', desc: 'Festival marking the conclusion of Ramadan.' },
+  { id: 209, date: '2027-03-22', name: 'Dol Jatra', title: 'Dol Jatra', type: 'Gazetted', category: 'Gazetted', day: 'Monday', desc: 'Festival of colours and traditional Dol Jatra celebrations.' },
+  { id: 210, date: '2027-03-26', name: 'Good Friday', title: 'Good Friday', type: 'Gazetted', category: 'Gazetted', day: 'Friday', desc: 'Christian observance commemorating the crucifixion of Jesus Christ.' },
+  { id: 211, date: '2027-04-14', name: 'Bohag Bihu', title: 'Bohag Bihu', type: 'Gazetted', category: 'Gazetted', day: 'Wednesday', desc: 'Assamese New Year and beginning of Rongali Bihu celebrations.' },
+  { id: 212, date: '2027-04-15', name: 'Bohag Bihu (Day 2)', title: 'Bohag Bihu (Day 2)', type: 'Gazetted', category: 'Gazetted', day: 'Thursday', desc: 'Second day of the official Bohag Bihu celebrations.' },
+  { id: 213, date: '2027-04-16', name: 'Bohag Bihu (Day 3)', title: 'Bohag Bihu (Day 3)', type: 'Gazetted', category: 'Gazetted', day: 'Friday', desc: 'Third day of the official Bohag Bihu celebrations.' },
+  { id: 214, date: '2027-04-21', name: 'Sati Sadhani Divas', title: 'Sati Sadhani Divas', type: 'Gazetted', category: 'Gazetted', day: 'Wednesday', desc: 'Day commemorating Sati Sadhani and her historical legacy.' },
+  { id: 215, date: '2027-05-01', name: 'May Day', title: 'May Day', type: 'Gazetted', category: 'Gazetted', day: 'Saturday', desc: "International Workers' Day." },
+  { id: 216, date: '2027-05-07', name: 'Tithi of Damodar Deva', title: 'Tithi of Damodar Deva', type: 'Gazetted', category: 'Gazetted', day: 'Friday', desc: 'Commemoration of the Tithi of Vaishnavite saint Damodar Deva.' },
+  { id: 217, date: '2027-05-17', name: 'Id-ul-Zuha', title: 'Id-ul-Zuha', type: 'Gazetted', category: 'Gazetted', day: 'Monday', desc: 'Eid al-Adha, the Islamic festival of sacrifice.' },
+  { id: 218, date: '2027-05-20', name: 'Buddha Purnima', title: 'Buddha Purnima', type: 'Gazetted', category: 'Gazetted', day: 'Thursday', desc: 'Festival commemorating the birth, enlightenment, and passing of Gautama Buddha.' },
+  { id: 219, date: '2027-05-21', name: 'Janmotsav of Sri Sri Madhabdeva', title: 'Janmotsav of Sri Sri Madhabdeva', type: 'Gazetted', category: 'Gazetted', day: 'Friday', desc: 'Birth anniversary celebration of Vaishnavite saint Sri Sri Madhabdeva.' },
+  { id: 220, date: '2027-08-15', name: 'Independence Day', title: 'Independence Day', type: 'Gazetted', category: 'Gazetted', day: 'Sunday', desc: "National holiday commemorating India's independence." },
+  { id: 221, date: '2027-08-22', name: 'Tirubhav Tithi of Sri Sri Madhabdeva', title: 'Tirubhav Tithi of Sri Sri Madhabdeva', type: 'Gazetted', category: 'Gazetted', day: 'Sunday', desc: 'Commemoration of the Tirubhav Tithi of Sri Sri Madhabdeva.' },
+  { id: 222, date: '2027-08-25', name: 'Janmastomi', title: 'Janmastomi', type: 'Gazetted', category: 'Gazetted', day: 'Wednesday', desc: 'Festival celebrating the birth of Lord Krishna.' },
+  { id: 223, date: '2027-09-02', name: 'Tirubhav Tithi of Srimanta Sankardeva', title: 'Tirubhav Tithi of Srimanta Sankardeva', type: 'Gazetted', category: 'Gazetted', day: 'Thursday', desc: 'Commemoration of the passing anniversary of Srimanta Sankardeva.' },
+  { id: 224, date: '2027-09-11', name: 'Karam Puja', title: 'Karam Puja', type: 'Gazetted', category: 'Gazetted', day: 'Saturday', desc: 'Traditional Karam Puja festival observed by communities across Assam.' },
+  { id: 225, date: '2027-10-02', name: 'Birth day of Mahatma Gandhi', title: 'Birth day of Mahatma Gandhi', type: 'Gazetted', category: 'Gazetted', day: 'Saturday', desc: 'Birth anniversary of Mahatma Gandhi and national holiday.' },
+  { id: 226, date: '2027-10-07', name: 'Durga Puja', title: 'Durga Puja', type: 'Gazetted', category: 'Gazetted', day: 'Thursday', desc: 'Durga Puja festival holiday (Day 1).' },
+  { id: 227, date: '2027-10-08', name: 'Durga Puja (Day 2)', title: 'Durga Puja (Day 2)', type: 'Gazetted', category: 'Gazetted', day: 'Friday', desc: 'Durga Puja festival holiday (Day 2).' },
+  { id: 228, date: '2027-10-09', name: 'Durga Puja (Day 3)', title: 'Durga Puja (Day 3)', type: 'Gazetted', category: 'Gazetted', day: 'Saturday', desc: 'Durga Puja festival holiday (Day 3).' },
+  { id: 229, date: '2027-10-10', name: 'Vijoya Dashomi / Janmotsav of Sri Sri Sankardeva', title: 'Vijoya Dashomi / Janmotsav of Sri Sri Sankardeva', type: 'Gazetted', category: 'Gazetted', day: 'Sunday', desc: 'Vijoya Dashomi and birth anniversary celebration of Srimanta Sankardeva.' },
+  { id: 230, date: '2027-10-18', name: 'Kati Bihu', title: 'Kati Bihu', type: 'Gazetted', category: 'Gazetted', day: 'Monday', desc: 'Traditional Kati Bihu (Kongali Bihu) observance in Assam.' },
+  { id: 231, date: '2027-10-28', name: 'Kali Puja & Diwali', title: 'Kali Puja & Diwali', type: 'Gazetted', category: 'Gazetted', day: 'Thursday', desc: 'Festival of lights and Kali Puja celebrations.' },
+  { id: 232, date: '2027-10-31', name: 'Bhatri Dwitiya', title: 'Bhatri Dwitiya', type: 'Gazetted', category: 'Gazetted', day: 'Sunday', desc: 'Traditional festival celebrating the bond between brothers and sisters.' },
+  { id: 233, date: '2027-11-04', name: 'Chhath Puja', title: 'Chhath Puja', type: 'Gazetted', category: 'Gazetted', day: 'Thursday', desc: 'Traditional Hindu festival dedicated to the worship of the Sun.' },
+  { id: 234, date: '2027-11-14', name: "Guru Nanak's Birth day", title: "Guru Nanak's Birth day", type: 'Gazetted', category: 'Gazetted', day: 'Sunday', desc: 'Birth anniversary of Guru Nanak Dev Ji.' },
+  { id: 235, date: '2027-11-24', name: 'Lachit Divas', title: 'Lachit Divas', type: 'Gazetted', category: 'Gazetted', day: 'Wednesday', desc: 'Day commemorating the legendary Ahom general Lachit Borphukan.' },
+  { id: 236, date: '2027-12-02', name: 'Asom Divas (Su-ka-Pha Divas)', title: 'Asom Divas (Su-ka-Pha Divas)', type: 'Gazetted', category: 'Gazetted', day: 'Thursday', desc: 'Commemorates Chaolung Sukaphaa, founder of the Ahom Kingdom.' },
+  { id: 237, date: '2027-12-25', name: 'Christmas Day', title: 'Christmas Day', type: 'Gazetted', category: 'Gazetted', day: 'Saturday', desc: 'Christmas Day celebrations.' },
+
+  // HALF HOLIDAY (1 Item) - Section 2
+  { id: 238, date: '2027-10-15', name: 'Lakshmi Puja', title: 'Lakshmi Puja', type: 'Half Holiday', category: 'Half Holiday', day: 'Friday', desc: 'Lakshmi Puja; offices and courts remain closed after 1 P.M.' },
+
+  // RESTRICTED HOLIDAYS (39 Items) - Section 5
+  { id: 239, date: '2027-01-01', name: "New Year's Day", title: "New Year's Day", type: 'Restricted', category: 'Restricted', day: 'Friday', desc: 'First day of the Gregorian calendar year.' },
+  { id: 240, date: '2027-01-05', name: 'Rongker Karkli', title: 'Rongker Karkli', type: 'Restricted', category: 'Restricted', day: 'Tuesday', desc: 'Traditional Karbi cultural and religious festival.' },
+  { id: 241, date: '2027-01-14', name: 'Uruka of Magh Bihu', title: 'Uruka of Magh Bihu', type: 'Restricted', category: 'Restricted', day: 'Thursday', desc: 'Traditional eve of Magh Bihu marked by community feasts and celebrations.' },
+  { id: 242, date: '2027-01-17', name: 'Silpi Divas', title: 'Silpi Divas', type: 'Restricted', category: 'Restricted', day: 'Sunday', desc: 'Day commemorating artists and cultural practitioners of Assam.' },
+  { id: 243, date: '2027-01-24', name: 'Shab-E-Barat', title: 'Shab-E-Barat', type: 'Restricted', category: 'Restricted', day: 'Sunday', desc: 'Islamic night of prayer and remembrance.' },
+  { id: 244, date: '2027-01-27', name: 'Busu Dima Festival', title: 'Busu Dima Festival', type: 'Restricted', category: 'Restricted', day: 'Wednesday', desc: 'Traditional festival of the Dimasa community.' },
+  { id: 245, date: '2027-02-16', name: 'Karbi-Dehal-Kachir Dom', title: 'Karbi-Dehal-Kachir Dom', type: 'Restricted', category: 'Restricted', day: 'Tuesday', desc: 'Traditional Karbi cultural observance.' },
+  { id: 246, date: '2027-03-06', name: 'Sivaratri', title: 'Sivaratri', type: 'Restricted', category: 'Restricted', day: 'Saturday', desc: 'Hindu festival dedicated to Lord Shiva.' },
+  { id: 247, date: '2027-03-07', name: 'Lailatur Qadar', title: 'Lailatur Qadar', type: 'Restricted', category: 'Restricted', day: 'Sunday', desc: 'Islamic night of special prayer and spiritual observance.' },
+  { id: 248, date: '2027-03-13', name: 'Baha Parab', title: 'Baha Parab', type: 'Restricted', category: 'Restricted', day: 'Saturday', desc: 'Traditional spring festival celebrated by the Santhal community.' },
+  { id: 249, date: '2027-03-15', name: 'Khring Khring Baithow Puja', title: 'Khring Khring Baithow Puja', type: 'Restricted', category: 'Restricted', day: 'Monday', desc: 'Traditional Baithow Puja observance.' },
+  { id: 250, date: '2027-03-24', name: 'Tora Chira Bihu', title: 'Tora Chira Bihu', type: 'Restricted', category: 'Restricted', day: 'Wednesday', desc: 'Traditional Bihu observance in Assam.' },
+  { id: 251, date: '2027-03-27', name: 'Easter Saturday', title: 'Easter Saturday', type: 'Restricted', category: 'Restricted', day: 'Saturday', desc: 'Christian observance preceding Easter Sunday.' },
+  { id: 252, date: '2027-04-18', name: 'Birthday of Gurudev Kalicharan Brahma', title: 'Birthday of Gurudev Kalicharan Brahma', type: 'Restricted', category: 'Restricted', day: 'Sunday', desc: 'Birth anniversary of social and religious reformer Gurudev Kalicharan Brahma.' },
+  { id: 253, date: '2027-04-19', name: 'Mahabir Jayanti', title: 'Mahabir Jayanti', type: 'Restricted', category: 'Restricted', day: 'Monday', desc: 'Birth anniversary of Lord Mahavira.' },
+  { id: 254, date: '2027-04-21', name: 'Deuri Bihu', title: 'Deuri Bihu', type: 'Restricted', category: 'Restricted', day: 'Wednesday', desc: 'Traditional Bihu festival observed by the Deori community.' },
+  { id: 255, date: '2027-04-22', name: 'Moran Bihu', title: 'Moran Bihu', type: 'Restricted', category: 'Restricted', day: 'Thursday', desc: 'Traditional Bihu festival observed by the Moran community.' },
+  { id: 256, date: '2027-05-11', name: 'Tithi of Gopal Dev', title: 'Tithi of Gopal Dev', type: 'Restricted', category: 'Restricted', day: 'Tuesday', desc: 'Commemoration of the Tithi of saint Gopal Dev.' },
+  { id: 257, date: '2027-05-20', name: 'Sati Radhika Utsav / Baikhowa Festival', title: 'Sati Radhika Utsav / Baikhowa Festival', type: 'Restricted', category: 'Restricted', day: 'Thursday', desc: 'Traditional observance commemorating Sati Radhika and Baikhowa festival of the Rabha community.' },
+  { id: 258, date: '2027-05-24', name: 'Motak Roja Swargadeo Sarbnanda Singha Divas', title: 'Motak Roja Swargadeo Sarbnanda Singha Divas', type: 'Restricted', category: 'Restricted', day: 'Monday', desc: 'Day commemorating Swargadeo Sarbananda Singha.' },
+  { id: 259, date: '2027-06-04', name: 'Tithi of Hari Dev', title: 'Tithi of Hari Dev', type: 'Restricted', category: 'Restricted', day: 'Friday', desc: 'Commemoration of the Tithi of Hari Dev.' },
+  { id: 260, date: '2027-06-11', name: 'Birthday of Sri Sri Krishnaguru', title: 'Birthday of Sri Sri Krishnaguru', type: 'Restricted', category: 'Restricted', day: 'Friday', desc: 'Birth anniversary celebration of Sri Sri Krishnaguru.' },
+  { id: 261, date: '2027-06-20', name: 'Death Anniversary of Bishnu Prasad Rabha', title: 'Death Anniversary of Bishnu Prasad Rabha', type: 'Restricted', category: 'Restricted', day: 'Sunday', desc: 'Death anniversary of noted Assamese cultural icon Bishnu Prasad Rabha.' },
+  { id: 262, date: '2027-06-30', name: 'Hul Divas', title: 'Hul Divas', type: 'Restricted', category: 'Restricted', day: 'Wednesday', desc: 'Day commemorating the Santhal Hul uprising.' },
+  { id: 263, date: '2027-07-05', name: 'Rath Yatra', title: 'Rath Yatra', type: 'Restricted', category: 'Restricted', day: 'Monday', desc: 'Traditional Hindu chariot festival.' },
+  { id: 264, date: '2027-07-13', name: 'Birth day of Nepali Poet Bhanu Bhakta Acharya', title: 'Birth day of Nepali Poet Bhanu Bhakta Acharya', type: 'Restricted', category: 'Restricted', day: 'Tuesday', desc: 'Birth anniversary of Nepali poet Bhanu Bhakta Acharya.' },
+  { id: 265, date: '2027-08-13', name: 'Death Anniversary of Bir Tikendrajit', title: 'Death Anniversary of Bir Tikendrajit', type: 'Restricted', category: 'Restricted', day: 'Friday', desc: 'Death anniversary of Manipuri freedom fighter Bir Tikendrajit.' },
+  { id: 266, date: '2027-08-15', name: 'Fateha-e-Dwaz-Daham', title: 'Fateha-e-Dwaz-Daham', type: 'Restricted', category: 'Restricted', day: 'Sunday', desc: 'Islamic religious observance.' },
+  { id: 267, date: '2027-09-05', name: 'Nau Khai Festival', title: 'Nau Khai Festival', type: 'Restricted', category: 'Restricted', day: 'Sunday', desc: 'Traditional harvest festival celebrating the first consumption of newly harvested grain.' },
+  { id: 268, date: '2027-09-16', name: 'Birth day of Sri Sri Thakur Anukul Chandra', title: 'Birth day of Sri Sri Thakur Anukul Chandra', type: 'Restricted', category: 'Restricted', day: 'Thursday', desc: 'Birth anniversary of spiritual teacher Sri Sri Thakur Anukul Chandra.' },
+  { id: 269, date: '2027-10-31', name: 'Abhirbhab Tithi of Sri Sri Bhubaneswar Sadhu Thakur / Langkhon Festival', title: 'Abhirbhab Tithi of Sri Sri Bhubaneswar Sadhu Thakur / Langkhon Festival', type: 'Restricted', category: 'Restricted', day: 'Sunday', desc: 'Religious observance commemorating Sri Sri Bhubaneswar Sadhu Thakur and Langkhon festival.' },
+  { id: 270, date: '2027-11-01', name: 'Kuki Chavang Kut', title: 'Kuki Chavang Kut', type: 'Restricted', category: 'Restricted', day: 'Monday', desc: 'Traditional harvest festival of the Kuki community.' },
+  { id: 271, date: '2027-11-07', name: 'Wangala Festival', title: 'Wangala Festival', type: 'Restricted', category: 'Restricted', day: 'Sunday', desc: 'Traditional harvest festival of the Garo community.' },
+  { id: 272, date: '2027-11-19', name: 'Bir Raghav Moran Divas', title: 'Bir Raghav Moran Divas', type: 'Restricted', category: 'Restricted', day: 'Friday', desc: 'Day commemorating Bir Raghav Moran.' },
+  { id: 273, date: '2027-11-24', name: 'Death Anniversary of Guru Teg Bahadur', title: 'Death Anniversary of Guru Teg Bahadur', type: 'Restricted', category: 'Restricted', day: 'Wednesday', desc: 'Death anniversary of Sikh Guru Teg Bahadur.' },
+  { id: 274, date: '2027-12-05', name: 'Sikpui Ruoi', title: 'Sikpui Ruoi (Harvest Festival of Hmar community)', type: 'Restricted', category: 'Restricted', day: 'Sunday', desc: 'Harvest festival of the Hmar community.' },
+  { id: 275, date: '2027-12-10', name: "Martyr's Day", title: "Martyr's Day", type: 'Restricted', category: 'Restricted', day: 'Friday', desc: 'Day commemorating martyrs and their sacrifices.' },
+  { id: 276, date: '2027-12-12', name: 'Gaan Ngai', title: 'Gaan Ngai', type: 'Restricted', category: 'Restricted', day: 'Sunday', desc: 'Traditional festival of the Zeliangrong community.' },
+  { id: 277, date: '2027-12-24', name: 'Christmas Eve', title: 'Christmas Eve', type: 'Restricted', category: 'Restricted', day: 'Friday', desc: 'Christian observance on the eve of Christmas.' }
+];
+
 export default function HolidayCalendarWidget() {
   const timeCtx = useServerTime() || {};
   const serverTime = timeCtx.serverTime;
@@ -156,9 +242,14 @@ export default function HolidayCalendarWidget() {
   const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'list'
   const [copiedState, setCopiedState] = useState(false);
 
-  // Combine 79 official GAD holidays with computed 2nd & 4th Saturday Weekend Off entries
+  // Combine official GAD holidays (2026 & 2027) with computed 2nd & 4th Saturday Weekend Off entries
   const [holidayData, setHolidayData] = useState(() => {
-    return [...OFFICIAL_GAD_HOLIDAYS_2026, ...getWeekendOffSaturdays(2026)];
+    return [
+      ...OFFICIAL_GAD_HOLIDAYS_2026,
+      ...getWeekendOffSaturdays(2026, 100),
+      ...OFFICIAL_GAD_HOLIDAYS_2027,
+      ...getWeekendOffSaturdays(2027, 300)
+    ];
   });
 
   // Sync server date when provided
@@ -303,12 +394,18 @@ export default function HolidayCalendarWidget() {
     setCurrentMonthDate(new Date(st.getFullYear(), st.getMonth(), 1));
   };
 
-  const gazettedCount = holidayData.filter(h => h.type === 'Gazetted').length;
-  const halfHolidayCount = holidayData.filter(h => h.type === 'Half Holiday').length;
-  const restrictedCount = holidayData.filter(h => h.type === 'Restricted').length;
-  const specialCasualCount = holidayData.filter(h => h.type === 'Special Casual Leave').length;
-  const weekendOffCount = holidayData.filter(h => h.type === 'Weekend Off').length;
-  const totalCount = holidayData.length;
+  const yearHolidays = useMemo(() => {
+    return holidayData.filter(h => h.date && h.date.startsWith(`${year}-`));
+  }, [holidayData, year]);
+
+  const gazettedCount = yearHolidays.filter(h => h.type === 'Gazetted').length;
+  const halfHolidayCount = yearHolidays.filter(h => h.type === 'Half Holiday').length;
+  const restrictedCount = yearHolidays.filter(h => h.type === 'Restricted').length;
+  const specialCasualCount = yearHolidays.filter(h => h.type === 'Special Casual Leave').length;
+  const weekendOffCount = yearHolidays.filter(h => h.type === 'Weekend Off').length;
+  const totalCount = yearHolidays.length;
+
+  const activeEfileNo = year === 2027 ? '221561/445' : '221561/440';
 
   const getBadgeStyle = (type) => {
     switch (type) {
@@ -398,10 +495,10 @@ export default function HolidayCalendarWidget() {
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
-                Official Assam GAD Holiday Calendar 2026
+                Official Assam GAD Holiday Calendar {year}
               </h2>
               <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] px-2 py-0.5 rounded-full font-bold">
-                e-file No. 221561/440
+                e-file No. {activeEfileNo}
               </span>
             </div>
             <p className="text-xs text-slate-500 font-medium mt-0.5">
@@ -453,11 +550,11 @@ export default function HolidayCalendarWidget() {
 
           {/* Download Official PDF */}
           <a
-            href="/api/holidays/pdf"
+            href={`/api/holidays/pdf?year=${year}`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition-colors shadow-2xs cursor-pointer"
-            title="Download Official Notification PDF"
+            title={`Download Official ${year} Notification PDF`}
           >
             <Download className="h-3.5 w-3.5" />
             <span>Download Official PDF</span>
@@ -470,7 +567,7 @@ export default function HolidayCalendarWidget() {
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-slate-50 p-2.5 sm:p-3 rounded-xl border border-slate-200">
           
           {/* Month Navigator Header */}
-          <div className="flex items-center justify-between md:justify-start gap-2">
+          <div className="flex items-center justify-between md:justify-start gap-2 flex-wrap">
             <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs">
               <button
                 onClick={prevMonth}
@@ -489,6 +586,23 @@ export default function HolidayCalendarWidget() {
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
+            </div>
+
+            {/* Quick Year Switcher (2026 / 2027) */}
+            <div className="flex items-center bg-white p-1 rounded-xl border border-slate-200 shadow-2xs">
+              {[2026, 2027].map((yr) => (
+                <button
+                  key={yr}
+                  onClick={() => setCurrentMonthDate(new Date(yr, yr === 2027 && year !== 2027 ? 0 : month, 1))}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
+                    year === yr
+                      ? 'bg-amber-500 text-white shadow-2xs'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  }`}
+                >
+                  {yr}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -751,7 +865,9 @@ export default function HolidayCalendarWidget() {
       <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/90 text-xs text-slate-600 flex items-center gap-3">
         <Info className="h-5 w-5 text-indigo-600 shrink-0" />
         <span className="leading-relaxed font-medium">
-          Official Govt. of Assam General Administration Dept Notification e-file No. 221561/440. Includes Gazetted (35), Half Holiday (1), Restricted (39), Special Casual Leave (4), and 2nd &amp; 4th Saturday Weekend Offs (24).
+          {year === 2027
+            ? 'Official Govt. of Assam General Administration Dept Notification e-file No. 221561/445 (2027). Includes Gazetted (37), Half Holiday (1), Restricted (39), and 2nd & 4th Saturday Weekend Offs (24).'
+            : 'Official Govt. of Assam General Administration Dept Notification e-file No. 221561/440 (2026). Includes Gazetted (35), Half Holiday (1), Restricted (39), Special Casual Leave (4), and 2nd & 4th Saturday Weekend Offs (24).'}
         </span>
       </div>
 

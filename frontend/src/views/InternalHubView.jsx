@@ -2,14 +2,13 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import HolidayCalendarWidget from '../components/HolidayCalendarWidget';
+import FestivalBannerSlider from '../components/FestivalBannerSlider';
 import {
   Building2,
   Clock,
   GraduationCap,
   FileText,
   ArrowRight,
-  CheckCircle2,
-  UserCheck,
   BookOpen,
   Sparkles,
   Layers,
@@ -24,47 +23,8 @@ export default function InternalHubView() {
   return (
     <div className="space-y-6 animate-fadeIn pb-12">
 
-      {/* ASSAC Internal Intranet Hub Header Banner - Lite Theme */}
-      <div className="bg-white rounded-2xl p-6 border border-slate-200 space-y-4 shadow-sm border-l-4 border-l-indigo-600">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-3xl">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200 uppercase tracking-wider">
-                <Layers className="h-3.5 w-3.5 text-indigo-600" />
-                ASSAC Intranet Gateway
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                OFFICIAL LAN GATEWAY • IP: 192.168.10.117
-              </span>
-            </div>
-
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              ASSAC Internal Operations & Workforce Governance Hub
-            </h1>
-
-            <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
-              Centralized administrative portal for Biometric Attendance Register processing, Official Employee Forms Desk,
-              Research Intern Onboarding, IMS System Clearance, and ASSAC Enterprise Neural Assistant Suite.
-            </p>
-          </div>
-
-          {/* Active Session Card */}
-          <div className="shrink-0 bg-slate-50 border border-slate-200 rounded-xl p-3.5 w-full md:w-auto text-xs font-mono shadow-2xs">
-            <div className="text-[10px] text-slate-500 font-extrabold uppercase tracking-wider mb-1">Active Operator Session</div>
-            <div className="text-sm font-extrabold text-slate-900 flex items-center gap-2 font-sans">
-              <UserCheck className="h-4 w-4 text-indigo-600" />
-              <span>{user?.name || 'Visitor'}</span>
-            </div>
-            <div className="mt-1 text-slate-600 font-medium flex items-center gap-1.5 text-[11px]">
-              <span>Role:</span>
-              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-bold font-sans">
-                {user?.role || 'Guest'}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Dynamic Upcoming (<=15 days) & Archived Holiday Celebration Slider */}
+      <FestivalBannerSlider />
 
       {/* Official Holiday & Current Month Calendar Widget */}
       <HolidayCalendarWidget />

@@ -15,6 +15,7 @@ import FormsDownloadsView from './views/FormsDownloadsView';
 import SuperAdminView from './views/SuperAdminView';
 import AiSuiteView from './views/AiSuiteView';
 import FileTransferView from './views/FileTransferView';
+import CelebrationPageView from './views/CelebrationPageView';
 
 function RootRedirect() {
   const { user } = useAuth();
@@ -173,6 +174,12 @@ function AppContent() {
           <Route 
             path="/transfer" 
             element={<FileTransferView key={`transfer-${refreshKey}`} />} 
+          />
+
+          {/* 10. Festival & Holiday Celebration Experience + Game Leaderboard */}
+          <Route
+            path="/celebrate/:slug"
+            element={<CelebrationPageView />}
           />
           <Route 
             path="/file-transfer" 

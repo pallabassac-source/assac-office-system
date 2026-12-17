@@ -254,7 +254,7 @@ export default function EmployeePortalView({ selectedMonth, selectedYear }) {
             }`}
           >
             <Calendar className="h-4 w-4" />
-            <span>Govt Holiday Roster 2026</span>
+            <span>Govt Holiday Roster 2026–27</span>
           </button>
         </div>
       </div>

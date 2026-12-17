@@ -276,6 +276,15 @@ async function initDb() {
       timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
 
+    CREATE TABLE IF NOT EXISTS celebration_scores (
+      id INTEGER PRIMARY KEY ${usePostgres ? 'GENERATED ALWAYS AS IDENTITY' : 'AUTOINCREMENT'},
+      holiday_slug TEXT NOT NULL,
+      player_name TEXT NOT NULL,
+      department TEXT DEFAULT '',
+      score INTEGER NOT NULL DEFAULT 0,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
     CREATE TABLE IF NOT EXISTS forms (
       id INTEGER PRIMARY KEY ${usePostgres ? 'GENERATED ALWAYS AS IDENTITY' : 'AUTOINCREMENT'},
       form_code TEXT UNIQUE NOT NULL,
@@ -567,7 +576,8 @@ async function initDb() {
       ['ASSAC-HR-F-02', 'Biometric Missed Punch & Regularization Form', 'Attendance & Leave', 'PDF', 112640, '01 Feb 2026', 'Form for regularizing missed biometric clock-in or clock-out times due to official duty, machine error, or field work.', 1, null, 'Office Admin'],
       ['ASSAC-HR-F-03', 'Station Leave Clearance Certificate', 'Attendance & Leave', 'PDF', 128000, '10 Jan 2026', 'Prior permission format required before leaving district headquarters during weekends, holidays, or official leave.', 0, null, 'Office Admin'],
       ['ASSAC-HR-F-04', 'Field Duty & Outstation Tour Order Approval', 'Attendance & Leave', 'DOCX', 87040, '20 Feb 2026', 'Requisition format for official outstation field surveys, satellite ground truth validation, and departmental tours.', 0, null, 'Office Admin'],
-      ['ASSAC-GAD-2026', 'Official Govt of Assam Holiday Roster 2026 (GAD Notification)', 'Attendance & Leave', 'PDF', 353280, '01 Jan 2026', 'Official Notification (e-file No. 221561/440) detailing Gazetted, Half Holiday, Restricted, and Special Casual Leave schedule.', 1, '/api/holidays/pdf', 'Office Admin'],
+      ['ASSAC-GAD-2026', 'Official Govt of Assam Holiday Roster 2026 (GAD Notification)', 'Attendance & Leave', 'PDF', 353280, '01 Jan 2026', 'Official Notification (e-file No. 221561/440) detailing Gazetted, Half Holiday, Restricted, and Special Casual Leave schedule.', 1, '/api/holidays/pdf?year=2026', 'Office Admin'],
+      ['ASSAC-GAD-2027', 'Official Govt of Assam Holiday Roster 2027 (GAD Notification)', 'Attendance & Leave', 'PDF', 410000, '15 Dec 2026', 'Official Notification (e-file No. 221561/445) detailing Gazetted, Half Holiday, Restricted, and 2nd/4th Saturday schedule for 2027.', 1, '/api/holidays/pdf?year=2027', 'Office Admin'],
       ['ASSAC-FIN-V-01', 'Travelling Allowance (TA/DA) Claim Voucher Format', 'Finance & Claims', 'XLSX', 225280, '05 Mar 2026', 'Itemized Excel spreadsheet format for claiming daily allowance, hotel stay, railway/flight tickets, and tour expenses.', 1, null, 'Office Admin'],
       ['ASSAC-FIN-V-02', 'Local Conveyance Reimbursement Claim Slip', 'Finance & Claims', 'PDF', 97280, '12 Feb 2026', 'Voucher for claiming official local taxi, auto-rickshaw, or mileage expenses within city limits.', 0, null, 'Office Admin'],
       ['ASSAC-FIN-V-03', 'Medical Expense Reimbursement Application', 'Finance & Claims', 'PDF', 184320, '18 Jan 2026', 'Official form for submitting medical treatment bills, hospital summary, and pharmacy receipts for reimbursement.', 0, null, 'Office Admin'],
@@ -582,6 +592,27 @@ async function initDb() {
     for (const f of initialForms) {
       await insertForm.run(...f);
     }
+  }
+
+  // Ensure 2027 GAD Holiday Roster form exists on existing databases
+  const gad2027Exists = await db.prepare('SELECT id FROM forms WHERE form_code = ?').get('ASSAC-GAD-2027');
+  if (!gad2027Exists) {
+    await db.prepare(`
+      INSERT INTO forms (
+        form_code, title, category, format, file_size, updated_date, description, is_popular, pdf_url, uploaded_by
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      'ASSAC-GAD-2027',
+      'Official Govt of Assam Holiday Roster 2027 (GAD Notification)',
+      'Attendance & Leave',
+      'PDF',
+      410000,
+      '15 Dec 2026',
+      'Official Notification (e-file No. 221561/445) detailing Gazetted, Half Holiday, Restricted, and 2nd/4th Saturday schedule for 2027.',
+      1,
+      '/api/holidays/pdf?year=2027',
+      'Office Admin'
+    );
   }
 }
 
