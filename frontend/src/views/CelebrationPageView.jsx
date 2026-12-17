@@ -436,7 +436,7 @@ export default function CelebrationPageView() {
             <img
               src="/animations/tree.gif"
               alt="Animated Christmas Tree"
-              className="w-44 h-44 sm:w-52 sm:h-52 object-contain mix-blend-screen drop-shadow-2xl select-none pointer-events-none"
+              className="w-44 h-44 sm:w-52 sm:h-52 object-contain drop-shadow-2xl select-none pointer-events-none"
             />
           </div>
 
@@ -466,7 +466,7 @@ export default function CelebrationPageView() {
             <img
               src="/animations/snowman.gif"
               alt="Animated Snowman"
-              className="w-44 h-44 sm:w-52 sm:h-52 object-contain mix-blend-screen drop-shadow-2xl select-none pointer-events-none"
+              className="w-44 h-44 sm:w-52 sm:h-52 object-contain drop-shadow-2xl select-none pointer-events-none"
             />
           </div>
         </div>

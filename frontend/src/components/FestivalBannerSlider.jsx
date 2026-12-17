@@ -219,7 +219,7 @@ export default function FestivalBannerSlider() {
                 <img
                   src="/animations/tree.gif"
                   alt="Animated Christmas Tree"
-                  className="w-28 h-28 lg:w-32 lg:h-32 object-contain mix-blend-screen drop-shadow-xl select-none pointer-events-none"
+                  className="w-28 h-28 lg:w-32 lg:h-32 object-contain drop-shadow-xl select-none pointer-events-none"
                 />
               </div>
             )}
@@ -275,12 +275,12 @@ export default function FestivalBannerSlider() {
                 <img
                   src="/animations/tree.gif"
                   alt="Animated Christmas Tree"
-                  className="md:hidden w-20 h-20 object-contain mix-blend-screen drop-shadow-lg select-none pointer-events-none"
+                  className="md:hidden w-20 h-20 object-contain drop-shadow-lg select-none pointer-events-none"
                 />
                 <img
                   src="/animations/snowman.gif"
                   alt="Animated Snowman"
-                  className="w-20 h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 object-contain mix-blend-screen drop-shadow-xl select-none pointer-events-none"
+                  className="w-20 h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 object-contain drop-shadow-xl select-none pointer-events-none"
                 />
               </div>
             )}
