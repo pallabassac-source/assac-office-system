@@ -212,8 +212,19 @@ export default function FestivalBannerSlider() {
           </div>
 
           {/* Main Content Row */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-1.5 max-w-3xl">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            {/* Left Animated Christmas Tree (Christmas only) */}
+            {current.theme === 'christmas' && (
+              <div className="hidden md:flex items-center justify-center shrink-0">
+                <img
+                  src="/animations/tree.gif"
+                  alt="Animated Christmas Tree"
+                  className="w-28 h-28 lg:w-32 lg:h-32 object-contain mix-blend-screen drop-shadow-xl select-none pointer-events-none"
+                />
+              </div>
+            )}
+
+            <div className={`space-y-2 flex-1 min-w-0 ${current.theme === 'christmas' ? 'text-center md:text-left' : 'max-w-3xl'}`}>
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                 {status.daysUntil > 1
                   ? `Upcoming Holiday: ${current.title}`
@@ -226,7 +237,7 @@ export default function FestivalBannerSlider() {
                   ? `Coming up in ${status.daysUntil} days (${current.dateLabel}). The celebration page & game will unlock 1 day before on ${status.unlockDateLabel}.`
                   : current.subtitle}
               </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold" style={{ color: current.accentColor }}>
+              <div className={`flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold ${current.theme === 'christmas' ? 'justify-center md:justify-start' : ''}`} style={{ color: current.accentColor }}>
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="h-3.5 w-3.5" />
                   {current.dateLabel}
@@ -236,27 +247,43 @@ export default function FestivalBannerSlider() {
                   {current.rewardNote}
                 </span>
               </div>
+
+              {/* Action CTA */}
+              <div className={`pt-2 flex flex-wrap items-center gap-2.5 ${current.theme === 'christmas' ? 'justify-center md:justify-start' : ''}`}>
+                {status.isUnlocked ? (
+                  <button
+                    onClick={() => navigate(`/celebrate/${current.slug}`)}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white shadow-lg transition-transform hover:scale-105 cursor-pointer"
+                    style={{ background: 'linear-gradient(90deg, #f59e0b, #ef4444)' }}
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    <span>{status.isArchived ? 'Revisit Celebration & Game' : 'Enter Celebration & Play'}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                ) : (
+                  <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold bg-black/35 text-amber-200 border border-amber-300/35">
+                    <Lock className="h-4 w-4 text-amber-300 shrink-0" />
+                    <span>Unlocks 1 day before ({status.unlockDateLabel})</span>
+                  </div>
+                )}
+              </div>
             </div>
 
-            {/* Action CTA: Unlocked (1 day before & lifetime) vs Locked (>1 day before) */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-              {status.isUnlocked ? (
-                <button
-                  onClick={() => navigate(`/celebrate/${current.slug}`)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white shadow-lg transition-transform hover:scale-105 cursor-pointer"
-                  style={{ background: 'linear-gradient(90deg, #f59e0b, #ef4444)' }}
-                >
-                  <Sparkles className="h-4 w-4" />
-                  <span>{status.isArchived ? 'Revisit Celebration & Game' : 'Enter Celebration & Play'}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              ) : (
-                <div className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-black/35 text-amber-200 border border-amber-300/35">
-                  <Lock className="h-4 w-4 text-amber-300 shrink-0" />
-                  <span>Unlocks 1 day before ({status.unlockDateLabel})</span>
-                </div>
-              )}
-            </div>
+            {/* Mobile pair + Desktop Right Animated Snowman (Christmas only) */}
+            {current.theme === 'christmas' && (
+              <div className="flex items-center justify-center gap-4 shrink-0">
+                <img
+                  src="/animations/tree.gif"
+                  alt="Animated Christmas Tree"
+                  className="md:hidden w-20 h-20 object-contain mix-blend-screen drop-shadow-lg select-none pointer-events-none"
+                />
+                <img
+                  src="/animations/snowman.gif"
+                  alt="Animated Snowman"
+                  className="w-20 h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 object-contain mix-blend-screen drop-shadow-xl select-none pointer-events-none"
+                />
+              </div>
+            )}
           </div>
 
           {/* Slider Navigation Dots & Prev/Next */}

@@ -13,7 +13,6 @@ import {
   Play,
   RotateCcw,
   Lock,
-  Lightbulb,
   Gift,
   Send
 } from 'lucide-react';
@@ -52,7 +51,6 @@ export default function CelebrationPageView() {
   );
 
   // Visual & Audio Controls
-  const [lightsOn, setLightsOn] = useState(true);
   const [musicOn, setMusicOn] = useState(false);
   const audioCtxRef = useRef(null);
   const musicTimerRef = useRef(null);
@@ -405,16 +403,6 @@ export default function CelebrationPageView() {
         </button>
 
         <div className="flex flex-wrap items-center gap-2">
-          {celebration.theme === 'christmas' && (
-            <button
-              onClick={() => setLightsOn((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 transition-all cursor-pointer"
-            >
-              <Lightbulb className="h-3.5 w-3.5" />
-              <span>Tree Lights: {lightsOn ? 'ON' : 'OFF'}</span>
-            </button>
-          )}
-
           <button
             onClick={() => {
               ensureAudioCtx();
@@ -440,110 +428,81 @@ export default function CelebrationPageView() {
         </div>
       </div>
 
-      {/* Hero Section: Animated Tree (Christmas) / Emblem + Greeting */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
-        {/* Left: Animated Visual */}
-        <div className="lg:col-span-5 flex justify-center">
-          {celebration.theme === 'christmas' ? (
-            <svg viewBox="0 0 200 245" className="w-56 sm:w-64 h-auto drop-shadow-2xl select-none">
-              <defs>
-                <radialGradient id="cTreeGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.34" />
-                  <stop offset="100%" stopColor="#fbbf24" stopOpacity="0" />
-                </radialGradient>
-                <linearGradient id="cPine1" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#22c55e" />
-                  <stop offset="100%" stopColor="#14532d" />
-                </linearGradient>
-                <linearGradient id="cPine2" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#16a34a" />
-                  <stop offset="100%" stopColor="#052e16" />
-                </linearGradient>
-                <filter id="cBulbBloom" x="-80%" y="-80%" width="260%" height="260%">
-                  <feGaussianBlur stdDeviation="2.8" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
+      {/* Hero Section: Animated Tree + Greeting + Snowman (Christmas) / Emblem + Greeting */}
+      {celebration.theme === 'christmas' ? (
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-5">
+          {/* Left: Uploaded Animated Tree */}
+          <div className="lg:col-span-3 flex justify-center">
+            <img
+              src="/animations/tree.gif"
+              alt="Animated Christmas Tree"
+              className="w-44 h-44 sm:w-52 sm:h-52 object-contain mix-blend-screen drop-shadow-2xl select-none pointer-events-none"
+            />
+          </div>
 
-              <circle cx="100" cy="125" r="88" fill="url(#cTreeGlow)" opacity={lightsOn ? 1 : 0.15} />
-              <ellipse cx="100" cy="222" rx="78" ry="12" fill="rgba(226,232,240,0.22)" />
-              <rect x="88" y="192" width="24" height="28" rx="3" fill="#78350f" />
+          {/* Center: Greeting Card */}
+          <div className="lg:col-span-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-5 sm:p-6 space-y-3 shadow-xl text-center">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-200 border border-amber-400/35">
+              {celebration.badge} • {celebration.dateLabel}
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+              {celebration.greeting}
+            </h1>
+            <p className="text-sm text-slate-200/90 leading-relaxed">
+              {celebration.subtitle}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
+              <span className="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-bold">
+                🎁 {celebration.rewardNote}
+              </span>
+              <span className="px-3 py-1.5 rounded-xl bg-white/10 text-slate-200 border border-white/15 font-semibold">
+                🔓 Unlocked for Lifetime Access
+              </span>
+            </div>
+          </div>
 
-              <polygon points="100,98 28,196 172,196" fill="url(#cPine2)" stroke="#166534" strokeWidth="1.5" />
-              <polygon points="100,64 42,148 158,148" fill="url(#cPine1)" stroke="#22c55e" strokeWidth="1.2" />
-              <polygon points="100,32 58,100 142,100" fill="url(#cPine1)" stroke="#4ade80" strokeWidth="1.2" />
-
-              <path d="M58,100 Q72,94 84,100 Q100,93 116,100 Q128,94 142,100" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M42,148 Q62,141 80,148 Q100,140 120,148 Q138,141 158,148" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M28,196 Q54,188 78,196 Q100,187 122,196 Q146,188 172,196" fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="2.5" strokeLinecap="round" />
-
-              <g filter="url(#cBulbBloom)" opacity={lightsOn ? 1 : 0.12}>
-                <circle cx="84" cy="79" r="3.8" fill="#fde047"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.4s" repeatCount="indefinite" /></circle>
-                <circle cx="100" cy="84" r="4" fill="#f87171"><animate attributeName="opacity" values="1;0.3;1" dur="1.7s" repeatCount="indefinite" /></circle>
-                <circle cx="116" cy="79" r="3.8" fill="#38bdf8"><animate attributeName="opacity" values="0.4;1;0.4" dur="1.9s" repeatCount="indefinite" /></circle>
-                <circle cx="66" cy="124" r="4.2" fill="#f87171"><animate attributeName="opacity" values="1;0.35;1" dur="1.5s" repeatCount="indefinite" /></circle>
-                <circle cx="84" cy="131" r="4.2" fill="#34d399"><animate attributeName="opacity" values="0.35;1;0.35" dur="1.8s" repeatCount="indefinite" /></circle>
-                <circle cx="102" cy="133" r="4.4" fill="#fde047"><animate attributeName="opacity" values="1;0.4;1" dur="1.3s" repeatCount="indefinite" /></circle>
-                <circle cx="120" cy="130" r="4.2" fill="#c084fc"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.0s" repeatCount="indefinite" /></circle>
-                <circle cx="136" cy="123" r="4.2" fill="#fde047"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite" /></circle>
-                <circle cx="50" cy="172" r="4.4" fill="#38bdf8"><animate attributeName="opacity" values="0.4;1;0.4" dur="1.5s" repeatCount="indefinite" /></circle>
-                <circle cx="70" cy="179" r="4.6" fill="#fde047"><animate attributeName="opacity" values="1;0.3;1" dur="1.9s" repeatCount="indefinite" /></circle>
-                <circle cx="90" cy="183" r="4.4" fill="#f87171"><animate attributeName="opacity" values="0.35;1;0.35" dur="1.4s" repeatCount="indefinite" /></circle>
-                <circle cx="110" cy="183" r="4.6" fill="#34d399"><animate attributeName="opacity" values="1;0.35;1" dur="1.7s" repeatCount="indefinite" /></circle>
-                <circle cx="130" cy="179" r="4.4" fill="#fde047"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" repeatCount="indefinite" /></circle>
-                <circle cx="150" cy="172" r="4.4" fill="#f87171"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite" /></circle>
-              </g>
-
-              <polygon
-                points="100,10 104.5,20 115,21 107,28 109,38.5 100,33 91,38.5 93,28 85,21 95.5,20"
-                fill="#fde047"
-                stroke="#fef08a"
-                strokeWidth="1"
-              >
-                <animateTransform attributeName="transform" type="scale" values="1;1.08;1" additive="sum" dur="2.2s" repeatCount="indefinite" />
-              </polygon>
-
-              <rect x="52" y="202" width="24" height="18" rx="2" fill="#dc2626" />
-              <rect x="62" y="202" width="4" height="18" fill="#fde047" />
-              <rect x="52" y="209" width="24" height="3.5" fill="#fde047" />
-
-              <rect x="122" y="204" width="26" height="16" rx="2" fill="#2563eb" />
-              <rect x="133" y="204" width="4" height="16" fill="#f8fafc" />
-              <rect x="122" y="210" width="26" height="3" fill="#f8fafc" />
-            </svg>
-          ) : (
+          {/* Right: Uploaded Animated Snowman */}
+          <div className="lg:col-span-3 flex justify-center">
+            <img
+              src="/animations/snowman.gif"
+              alt="Animated Snowman"
+              className="w-44 h-44 sm:w-52 sm:h-52 object-contain mix-blend-screen drop-shadow-2xl select-none pointer-events-none"
+            />
+          </div>
+        </div>
+      ) : (
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+          {/* Left: Festival Emblem */}
+          <div className="lg:col-span-5 flex justify-center">
             <div className="w-56 h-56 rounded-3xl bg-white/10 border border-white/20 backdrop-blur-md flex flex-col items-center justify-center text-center p-6 shadow-2xl">
               <div className="text-6xl mb-2">{celebration.badge.split(' ')[0]}</div>
               <div className="text-sm font-black uppercase tracking-wider text-amber-300">{celebration.shortName}</div>
               <div className="text-xs text-slate-200 mt-1">{celebration.dateLabel}</div>
             </div>
-          )}
-        </div>
+          </div>
 
-        {/* Right: Greeting Card */}
-        <div className="lg:col-span-7 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-5 sm:p-6 space-y-3 shadow-xl">
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-200 border border-amber-400/35">
-            {celebration.badge} • {celebration.dateLabel}
-          </span>
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
-            {celebration.greeting}
-          </h1>
-          <p className="text-sm text-slate-200/90 leading-relaxed">
-            {celebration.subtitle}
-          </p>
-          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-            <span className="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-bold">
-              🎁 {celebration.rewardNote}
+          {/* Right: Greeting Card */}
+          <div className="lg:col-span-7 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-5 sm:p-6 space-y-3 shadow-xl">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-200 border border-amber-400/35">
+              {celebration.badge} • {celebration.dateLabel}
             </span>
-            <span className="px-3 py-1.5 rounded-xl bg-white/10 text-slate-200 border border-white/15 font-semibold">
-              🔓 Unlocked for Lifetime Access
-            </span>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
+              {celebration.greeting}
+            </h1>
+            <p className="text-sm text-slate-200/90 leading-relaxed">
+              {celebration.subtitle}
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+              <span className="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-bold">
+                🎁 {celebration.rewardNote}
+              </span>
+              <span className="px-3 py-1.5 rounded-xl bg-white/10 text-slate-200 border border-white/15 font-semibold">
+                🔓 Unlocked for Lifetime Access
+              </span>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Interactive Game & Leaderboard Section */}
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5">
